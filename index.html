@@ -45,8 +45,9 @@ footer{text-align:center;padding:18px;font-weight:500}
 
 <div id="lab" hidden>
 <h2>מעבדת החלקיקים</h2>
-<p>מתחילים בכמות הגז. בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
+<p>בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
 <p>🏆 המשימה שלכם: לאסוף 3 כוכבים, אחד על כל גורם. עוברים לגורם אחר רק אחרי שעונים נכון על שתי השאלות: על התוצאה ועל ההסבר. רק אז ייפתחו השאלות הכלליות.</p>
+<p style="font-size:1.2rem"><b>מתחילים בכמות הגז.</b></p>
 <div id="modes"></div>
 <p id="prog" aria-live="polite"></p>
 <div class="box" id="task"></div>
@@ -65,7 +66,7 @@ footer{text-align:center;padding:18px;font-weight:500}
 </div>
 
 <div id="general" hidden>
-<h2>נכון או לא נכון?</h2>
+<h2>שאלות כלליות: נכון או לא נכון?</h2>
 <div id="quiz"></div>
 
 <h2>חשיבה ויישום</h2>
@@ -75,13 +76,20 @@ footer{text-align:center;padding:18px;font-weight:500}
 <details><summary>השוו להסבר לדוגמה</summary>החיכוך עם הכביש, כיפוף הצמיג וחום הסביבה מעלים את טמפרטורת האוויר שבצמיג. מהירות החלקיקים עולה, ולכן ההתנגשויות בדפנות תכופות וחזקות יותר, והלחץ עולה. החלקיקים עצמם לא גדלים.</details>
 </section>
 
-<h2>סיכום</h2>
-<div class="wrap"><table>
-<tr><th>שינוי (שאר הגורמים קבועים)</th><th>מה קורה לחלקיקים</th><th>הלחץ</th></tr>
-<tr><td>מוסיפים גז</td><td>יש יותר חלקיקים באותו נפח, ולכן יותר חלקיקים פוגעים בדפנות הכלי בכל שנייה. כל פגיעה היא דחיפה קטנה לדופן, ויותר דחיפות יוצרות לחץ גדול יותר.</td><td>עולה</td></tr>
-<tr><td>מקטינים את הנפח</td><td>אותו מספר חלקיקים נמצא במקום קטן יותר והם צפופים יותר. המרחק בין הדפנות קצר יותר, ולכן החלקיקים פוגעים בהן לעיתים קרובות יותר. יותר פגיעות בכל שנייה על כל חלק של הדופן יוצרות לחץ גדול יותר.</td><td>עולה</td></tr>
-<tr><td>מחממים</td><td>החלקיקים נעים מהר יותר, ולכן הם מגיעים לדפנות לעיתים קרובות יותר, וגם כל פגיעה חזקה יותר. יותר פגיעות, וחזקות יותר, יוצרות לחץ גדול יותר. מספר החלקיקים וגודלם לא משתנים.</td><td>עולה</td></tr>
+<h2>סיכום: התאימו בין השינוי להסבר</h2>
+<section>
+<p>לפניכם שלושה הסברים. בכל שורה בטבלה בחרו את האות של ההסבר המתאים. בכל שלושת השינויים הלחץ עולה.</p>
+<p><b>א.</b> החלקיקים נעים מהר יותר, ולכן הם מגיעים לדפנות לעיתים קרובות יותר, וגם כל פגיעה חזקה יותר. יותר פגיעות, וחזקות יותר, יוצרות לחץ גדול יותר. מספר החלקיקים וגודלם לא משתנים.</p><p><b>ב.</b> יש יותר חלקיקים באותו נפח, ולכן יותר חלקיקים פוגעים בדפנות הכלי בכל שנייה. כל פגיעה היא דחיפה קטנה לדופן, ויותר דחיפות יוצרות לחץ גדול יותר.</p><p><b>ג.</b> אותו מספר חלקיקים נמצא במקום קטן יותר והם צפופים יותר. המרחק בין הדפנות קצר יותר, ולכן החלקיקים פוגעים בהן לעיתים קרובות יותר. יותר פגיעות בכל שנייה על כל חלק של הדופן יוצרות לחץ גדול יותר.</p>
+<div class="wrap"><table id="match">
+<tr><th>שינוי (שאר הגורמים קבועים)</th><th>ההסבר המתאים</th><th>בדיקה</th></tr>
+<tr data-a="1"><td>מוסיפים גז</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr><tr data-a="2"><td>מקטינים את הנפח</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr><tr data-a="0"><td>מחממים</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr>
 </table></div>
+</section>
+<div class="box" id="reward" role="status" hidden style="text-align:center;border:3px solid var(--ok)">
+<div style="font-size:3rem">🏆🎉</div>
+<h2 style="margin:4px 0">כל הכבוד! סיימתם את המעבדה הווירטואלית</h2>
+<p><b>לסיכום:</b> לחץ הגז נוצר מהתנגשויות החלקיקים בדפנות הכלי. כשמוסיפים חלקיקים, מקטינים את הנפח או מחממים את הגז, הלחץ עולה.</p>
+</div>
 </div>
 <footer>קרדיט: מילכה ברקו גרש</footer>
 </main>
@@ -186,6 +194,12 @@ $('reset').onclick=()=>setMode(mode);
  ['החלקיקים לוחצים רק על תחתית הכלי.',false,'התנועה אקראית, לכל הכיוונים, ולכן יש התנגשויות בכל הדפנות.']
 ].forEach(([q,a,why])=>{const d=document.createElement('div');d.className='box';d.innerHTML=`<p>${q}</p><button>נכון</button><button>לא נכון</button><p aria-live="polite"></p>`;
  d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const ok=(i===0)===a,o=d.lastChild;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));o.className=ok?'good':'bad';o.textContent=(ok?'נכון מאוד. ':'לא מדויק. ')+why});$('quiz').append(d)});
+$('match').querySelectorAll('tr[data-a]').forEach(r=>r.querySelectorAll('button').forEach((b,j,all)=>b.onclick=()=>{
+ all.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const ok=j===+r.dataset.a,o=r.lastElementChild;o.className=ok?'good':'bad';o.textContent=ok?'✔ נכון':'נסו שוב';}));
+$('general').addEventListener('click',()=>{
+ const all=done.size===3&&[...$('quiz').children].every(d=>d.lastChild.classList.contains('good'))&&[...$('match').querySelectorAll('tr[data-a]')].every(r=>r.lastElementChild.classList.contains('good'));
+ if(all&&$('reward').hidden){$('reward').hidden=false;$('reward').scrollIntoView({behavior:'smooth',block:'center'})}});
 setMode(0);requestAnimationFrame(t=>{last=t;frame(t)});
 </script>
 </body>
