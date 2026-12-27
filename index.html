@@ -85,6 +85,7 @@ footer{text-align:center;padding:18px;font-weight:500}
 <tr data-a="1"><td>מוסיפים גז</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr><tr data-a="2"><td>מקטינים את הנפח</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr><tr data-a="0"><td>מחממים</td><td><button aria-pressed="false">א</button><button aria-pressed="false">ב</button><button aria-pressed="false">ג</button></td><td aria-live="polite"></td></tr>
 </table></div>
 </section>
+<p id="left" aria-live="polite" style="text-align:center;font-weight:500"></p>
 <div class="box" id="reward" role="status" hidden style="text-align:center;border:3px solid var(--ok)">
 <div style="font-size:3rem">🏆🎉</div>
 <h2 style="margin:4px 0">כל הכבוד! סיימתם את המעבדה הווירטואלית</h2>
@@ -103,7 +104,7 @@ function sync(){
  P.length=N();
  const k=speed()/Math.sqrt(P.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/P.length);
  P.forEach(p=>{p.vx*=k;p.vy*=k;p.x=Math.min(p.x,W()-R)});
- $('nv').textContent=N();$('vv').textContent=V()+'%';$('tv').textContent=$('t').value+'°C';
+ $('nv').textContent=N();$('vv').textContent=V()+'%';$('tv').textContent='\u2066'+(+$('t').value<0?'('+$('t').value+')':$('t').value)+'°C\u2069';
  $('p').textContent=press();
 }
 function hit(x,y,now){flash.push({x,y,t:now})}
@@ -192,13 +193,15 @@ $('reset').onclick=()=>setMode(mode);
  ['בין חלקיקי הגז יש אוויר.',false,'בין החלקיקים יש ריק. האוויר עצמו בנוי מחלקיקים.'],
  ['כשדוחסים גז, המרחקים בין החלקיקים קטנים.',true,'הריק שבין החלקיקים קטן, והחלקיקים נשארים באותו גודל.'],
  ['החלקיקים לוחצים רק על תחתית הכלי.',false,'התנועה אקראית, לכל הכיוונים, ולכן יש התנגשויות בכל הדפנות.']
-].forEach(([q,a,why])=>{const d=document.createElement('div');d.className='box';d.innerHTML=`<p>${q}</p><button>נכון</button><button>לא נכון</button><p aria-live="polite"></p>`;
- d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const ok=(i===0)===a,o=d.lastChild;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));o.className=ok?'good':'bad';o.textContent=(ok?'נכון מאוד. ':'לא מדויק. ')+why});$('quiz').append(d)});
+].forEach(([q,a,why],k)=>{const hint=['חשבו מה משתנה בחימום: גודל החלקיקים או מהירותם?','חשבו: ממה בנוי האוויר עצמו?','היזכרו במזרק הסגור: מה קטן כשלוחצים על הבוכנה?','התבוננו בסימולציה: באילו דפנות פוגעים החלקיקים?'][k];const d=document.createElement('div');d.className='box';d.innerHTML=`<p>${q}</p><button>נכון</button><button>לא נכון</button><p aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const ok=(i===0)===a,o=d.lastChild;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));o.className=ok?'good':'bad';o.textContent=ok?'נכון מאוד. '+why:'לא מדויק. רמז: '+hint+' תקנו את התשובה כדי להתקדם.'});$('quiz').append(d)});
 $('match').querySelectorAll('tr[data-a]').forEach(r=>r.querySelectorAll('button').forEach((b,j,all)=>b.onclick=()=>{
  all.forEach(x=>x.setAttribute('aria-pressed',x===b));
- const ok=j===+r.dataset.a,o=r.lastElementChild;o.className=ok?'good':'bad';o.textContent=ok?'✔ נכון':'נסו שוב';}));
+ const ok=j===+r.dataset.a,o=r.lastElementChild;o.className=ok?'good':'bad';o.textContent=ok?'✔ נכון':'✘ קראו שוב את ההסברים, חפשו מה משתנה, ובחרו אות אחרת';}));
 $('general').addEventListener('click',()=>{
  const all=done.size===3&&[...$('quiz').children].every(d=>d.lastChild.classList.contains('good'))&&[...$('match').querySelectorAll('tr[data-a]')].every(r=>r.lastElementChild.classList.contains('good'));
+ const left=[...$('quiz').children].filter(d=>!d.lastChild.classList.contains('good')).length+[...$('match').querySelectorAll('tr[data-a]')].filter(r=>!r.lastElementChild.classList.contains('good')).length;
+ $('left').textContent=left?'כדי לקבל את הגביע, נשארו לכם לענות נכון על: '+left:'';
  if(all&&$('reward').hidden){$('reward').hidden=false;$('reward').scrollIntoView({behavior:'smooth',block:'center'})}});
 setMode(0);requestAnimationFrame(t=>{last=t;frame(t)});
 </script>
