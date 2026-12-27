@@ -109,28 +109,27 @@ canvas{background:#0b1626;border-radius:12px}
 <footer>קרדיט: מילכה ברקו גרש</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),R=6,H=300;
-let P=[],flash=[],mode=0,last=0;
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),R=6,E=R+5,H=300;
+let P=[],mode=0,last=0;
 const N=()=>+$('n').value,V=()=>+$('v').value,T=()=>+$('t').value+273,W=()=>V()*6.2;
 const speed=()=>120*Math.sqrt(T()/300),press=()=>Math.round(100*(N()/40)*(T()/300)*(100/V()));
 function sync(){
- while(P.length<N()){const a=Math.random()*7;P.push({x:R+Math.random()*(W()-2*R),y:R+Math.random()*(H-2*R),vx:Math.cos(a)*speed(),vy:Math.sin(a)*speed()})}
+ while(P.length<N()){const a=Math.random()*7;P.push({x:E+Math.random()*(W()-2*E),y:E+Math.random()*(H-2*E),vx:Math.cos(a)*speed(),vy:Math.sin(a)*speed()})}
  P.length=N();
  const k=speed()/Math.sqrt(P.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/P.length);
- P.forEach(p=>{p.vx*=k;p.vy*=k;p.x=Math.min(p.x,W()-R)});
+ P.forEach(p=>{p.vx*=k;p.vy*=k;p.x=Math.min(p.x,W()-E)});
  $('nv').textContent=N();$('vv').textContent=V()+'%';$('tv').textContent='\u2066'+(+$('t').value<0?'('+$('t').value+')':$('t').value)+'°C\u2069';
  $('p').textContent=press();
  $('needle').style.transform=`rotate(${Math.min(press(),300)*.6-90}deg)`;
 }
-function hit(x,y,now){flash.push({x,y,t:now})}
 function frame(now){
  const dt=Math.min((now-last)/1000,.03);last=now;
  for(const p of P){
   p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(p.x<R){p.x=R;p.vx=Math.abs(p.vx);hit(0,p.y,now)}
-  if(p.x>W()-R){p.x=W()-R;p.vx=-Math.abs(p.vx);hit(W(),p.y,now)}
-  if(p.y<R){p.y=R;p.vy=Math.abs(p.vy);hit(p.x,0,now)}
-  if(p.y>H-R){p.y=H-R;p.vy=-Math.abs(p.vy);hit(p.x,H,now)}
+  if(p.x<E){p.x=E;p.vx=Math.abs(p.vx)}
+  if(p.x>W()-E){p.x=W()-E;p.vx=-Math.abs(p.vx)}
+  if(p.y<E){p.y=E;p.vy=Math.abs(p.vy)}
+  if(p.y>H-E){p.y=H-E;p.vy=-Math.abs(p.vy)}
  }
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
   const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;
@@ -142,7 +141,6 @@ function frame(now){
  g.fillStyle='#69b1ff';g.shadowColor='#69b1ff';g.shadowBlur=8;for(const p of P){g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill()}
  g.shadowBlur=0;g.strokeStyle='#e8f0fa';g.lineWidth=4;g.strokeRect(2,2,W()-2,H-4);
  g.fillStyle='#7f95ad';g.fillRect(W(),0,14,H);g.fillRect(W()+14,H/2-6,640,12);
- flash=flash.filter(f=>now-f.t<150);g.fillStyle=c('--hot');for(const f of flash){g.beginPath();g.arc(f.x,f.y,7,0,7);g.fill()}
  requestAnimationFrame(frame);
 }
 const M=[
