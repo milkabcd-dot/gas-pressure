@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה לוחץ על הדפנות? לחץ גז ומודל החלקיקים</title>
+<meta name="claude:search" content="פעילות אינטראקטיבית בעברית לכיתה ז׳ על הגורמים המשפיעים על לחץ הגז לפי מודל החלקיקים. כוללת סימולציה של חלקיקים בכלי עם בוכנה, משימות חקר, טבלת מדידות ושאלות לבדיקת הבנה.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#142a45;--line:#b9c9db;--acc:#0b63c5;--hot:#e4572e;--ok:#1b7a4b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a28;--card:#182638;--ink:#e8f0fa;--line:#3a516d;--acc:#69b1ff;--hot:#ff8a65;--ok:#63d29a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a28;--card:#182638;--ink:#e8f0fa;--line:#3a516d;--acc:#69b1ff;--hot:#ff8a65;--ok:#63d29a}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:2rem;line-height:1.2;margin:8px 0}h2{font-size:1.3rem;margin:28px 0 8px}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+canvas{width:100%;display:block;direction:ltr}
+button{font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:6px 12px;margin:3px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--card)}
+input[type=range]{width:100%;accent-color:var(--acc)}input:disabled{opacity:.35}
+.read{display:flex;gap:12px;flex-wrap:wrap}.read div{flex:1;min-width:150px}.read b{display:block;font-size:1.7rem;color:var(--hot)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:5px;text-align:center}
+.good{color:var(--ok);font-weight:500}.bad{color:var(--hot);font-weight:500}
+footer{text-align:center;padding:18px;font-weight:500}
+</style>
+</head>
+<body>
+<main>
+<h1>מה לוחץ על הדפנות?</h1>
+<p>חוקרים את הגורמים המשפיעים על לחץ הגז בעזרת מודל החלקיקים.</p>
+<section>
+<strong>לפני שמתחילים</strong>
+<p>גז בנוי מחלקיקים זעירים שנמצאים בתנועה מתמדת ואקראית, וביניהם ריק. החלקיקים מתנגשים זה בזה ובדפנות הכלי. <b>לחץ הגז</b> נוצר מההתנגשויות בדפנות: הוא הכוח שהן מפעילות על כל יחידת שטח של הדופן.</p>
+</section>
+
+<h2>מעבדת החלקיקים</h2>
+<p>בחרו נושא. בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
+<div id="modes"></div>
+<div class="box" id="task"></div>
+<section>
+<canvas id="c" width="640" height="300" role="img" aria-label="חלקיקים נעים בכלי עם בוכנה"></canvas>
+<div class="read">
+<div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b></div>
+</div>
+<label>מספר החלקיקים: <span id="nv"></span><input id="n" type="range" min="10" max="100" step="5" value="40"></label>
+<label>נפח הכלי: <span id="vv"></span><input id="v" type="range" min="40" max="100" step="5" value="100"></label>
+<label>טמפרטורה: <span id="tv"></span><input id="t" type="range" min="-73" max="327" step="25" value="27"></label>
+<button id="reset">אפסו</button> <button id="back">חזרה לבחירת גורם אחר</button>
+</section>
+
+<h2>נכון או לא נכון?</h2>
+<div id="quiz"></div>
+
+<h2>חשיבה ויישום</h2>
+<section>
+<p>למה לחץ האוויר בצמיגי מכונית עולה בנסיעה ארוכה ביום קיץ חם? כתבו הסבר שכולל את המילים: <b>טמפרטורה, מהירות, התנגשויות, לחץ</b>.</p>
+<textarea rows="3" style="width:100%;font:inherit;background:var(--card);color:var(--ink)" aria-label="ההסבר שלי"></textarea>
+<details><summary>השוו להסבר לדוגמה</summary>החיכוך עם הכביש, כיפוף הצמיג וחום הסביבה מעלים את טמפרטורת האוויר שבצמיג. מהירות החלקיקים עולה, ולכן ההתנגשויות בדפנות תכופות וחזקות יותר, והלחץ עולה. החלקיקים עצמם לא גדלים.</details>
+</section>
+
+<h2>סיכום</h2>
+<div class="wrap"><table>
+<tr><th>שינוי (שאר הגורמים קבועים)</th><th>מה קורה לחלקיקים</th><th>הלחץ</th></tr>
+<tr><td>מוסיפים גז</td><td>יש יותר חלקיקים באותו נפח, ולכן יותר חלקיקים פוגעים בדפנות הכלי בכל שנייה. כל פגיעה היא דחיפה קטנה לדופן, ויותר דחיפות יוצרות לחץ גדול יותר.</td><td>עולה</td></tr>
+<tr><td>מקטינים את הנפח</td><td>אותו מספר חלקיקים נמצא במקום קטן יותר והם צפופים יותר. המרחק בין הדפנות קצר יותר, ולכן החלקיקים פוגעים בהן לעיתים קרובות יותר. יותר פגיעות בכל שנייה על כל חלק של הדופן יוצרות לחץ גדול יותר.</td><td>עולה</td></tr>
+<tr><td>מחממים</td><td>החלקיקים נעים מהר יותר, ולכן הם מגיעים לדפנות לעיתים קרובות יותר, וגם כל פגיעה חזקה יותר. יותר פגיעות, וחזקות יותר, יוצרות לחץ גדול יותר. מספר החלקיקים וגודלם לא משתנים.</td><td>עולה</td></tr>
+</table></div>
+<footer>קרדיט: מילכה ברקו גרש</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),R=6,H=300;
+let P=[],flash=[],mode=0,last=0;
+const N=()=>+$('n').value,V=()=>+$('v').value,T=()=>+$('t').value+273,W=()=>V()*6.2;
+const speed=()=>120*Math.sqrt(T()/300),press=()=>Math.round(100*(N()/40)*(T()/300)*(100/V()));
+function sync(){
+ while(P.length<N()){const a=Math.random()*7;P.push({x:R+Math.random()*(W()-2*R),y:R+Math.random()*(H-2*R),vx:Math.cos(a)*speed(),vy:Math.sin(a)*speed()})}
+ P.length=N();
+ const k=speed()/Math.sqrt(P.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/P.length);
+ P.forEach(p=>{p.vx*=k;p.vy*=k;p.x=Math.min(p.x,W()-R)});
+ $('nv').textContent=N();$('vv').textContent=V()+'%';$('tv').textContent=$('t').value+'°C';
+ $('p').textContent=press();
+}
+function hit(x,y,now){flash.push({x,y,t:now})}
+function frame(now){
+ const dt=Math.min((now-last)/1000,.03);last=now;
+ for(const p of P){
+  p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.x<R){p.x=R;p.vx=Math.abs(p.vx);hit(0,p.y,now)}
+  if(p.x>W()-R){p.x=W()-R;p.vx=-Math.abs(p.vx);hit(W(),p.y,now)}
+  if(p.y<R){p.y=R;p.vy=Math.abs(p.vy);hit(p.x,0,now)}
+  if(p.y>H-R){p.y=H-R;p.vy=-Math.abs(p.vy);hit(p.x,H,now)}
+ }
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+  const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;
+  if(d<4*R*R&&d>0){const q=((b.vx-a.vx)*dx+(b.vy-a.vy)*dy)/d;
+   if(q<0){a.vx+=q*dx;a.vy+=q*dy;b.vx-=q*dx;b.vy-=q*dy}}
+ }
+ const s=getComputedStyle(document.documentElement),c=n=>s.getPropertyValue(n);
+ g.clearRect(0,0,640,H);
+ g.fillStyle=c('--acc');for(const p of P){g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill()}
+ g.strokeStyle=c('--ink');g.lineWidth=4;g.strokeRect(2,2,W()-2,H-4);
+ g.fillStyle=c('--line');g.fillRect(W(),0,14,H);g.fillRect(W()+14,H/2-6,640,12);
+ flash=flash.filter(f=>now-f.t<150);g.fillStyle=c('--hot');for(const f of flash){g.beginPath();g.arc(f.x,f.y,7,0,7);g.fill()}
+ requestAnimationFrame(frame);
+}
+const M=[
+ {name:'כמות הגז',id:'n',q:'מוסיפים חלקיקים. מה יקרה ללחץ?',ex:'יותר חלקיקים באותו נפח, ולכן יותר התנגשויות בדפנות בכל שנייה. דוגמה: ניפוח גלגל אופניים.'},
+ {name:'נפח הכלי',id:'v',q:'מקטינים את נפח הכלי. מה יקרה ללחץ?',ex:'החלקיקים מגיעים לדפנות לעיתים קרובות יותר. הם עצמם לא מתכווצים, רק הריק שביניהם קטן. דוגמה: לחיצה על בוכנה של מזרק סגור.'},
+ {name:'טמפרטורה',id:'t',q:'מחממים את הגז. מה יקרה ללחץ?',ex:'החלקיקים נעים מהר יותר, ולכן מתנגשים בדפנות לעיתים קרובות יותר ובחוזקה רבה יותר. הם לא מתנפחים. דוגמה: בלון בשמש.'}];
+let guess=null,start=0;
+function setMode(i){
+ mode=i;guess=null;const m=M[i];
+ $('n').value=40;$('v').value=100;$('t').value=27;
+ for(const id of ['n','v','t'])$(id).parentElement.hidden=id!==m.id;
+ [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ start=+$(m.id).value;
+  $('task').innerHTML=`<p>${m.q}</p>`+['יעלה','יירד','לא ישתנה'].map(x=>`<button aria-pressed="false">${x}</button>`).join('')+'<p id="fb">בחרו השערה. שני הגורמים האחרים נשארים קבועים.</p>';
+  $('task').querySelectorAll('button').forEach(b=>b.onclick=()=>{guess=b.textContent;$('task').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fb').textContent='עכשיו בדקו: הזיזו את המחוון.'});
+ sync();
+}
+M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.name;b.onclick=()=>setMode(i);$('modes').append(b)});
+for(const id of ['n','v','t'])$(id).oninput=()=>{sync();const m=M[mode];
+ if(guess){const d=+$(m.id).value-start;if(!d)return;const up=m.id==='v'?d<0:d>0;
+  if(up)$('fb').innerHTML=`<span class="${guess==='יעלה'?'good':'bad'}">${guess==='יעלה'?'ההשערה אוששה.':'בדקו שוב: הלחץ עלה.'}</span> ${m.ex}`;
+  else $('fb').textContent='שימו לב לכיוון השינוי שבשאלה, ונסו להזיז לצד השני.'}};
+$('back').onclick=()=>$('modes').scrollIntoView({behavior:'smooth',block:'start'});
+$('reset').onclick=()=>setMode(mode);
+[['כשמחממים גז, החלקיקים שלו גדלים.',false,'גודל החלקיקים לא משתנה. הם נעים מהר יותר.'],
+ ['בין חלקיקי הגז יש אוויר.',false,'בין החלקיקים יש ריק. האוויר עצמו בנוי מחלקיקים.'],
+ ['כשדוחסים גז, המרחקים בין החלקיקים קטנים.',true,'הריק שבין החלקיקים קטן, והחלקיקים נשארים באותו גודל.'],
+ ['החלקיקים לוחצים רק על תחתית הכלי.',false,'התנועה אקראית, לכל הכיוונים, ולכן יש התנגשויות בכל הדפנות.']
+].forEach(([q,a,why])=>{const d=document.createElement('div');d.className='box';d.innerHTML=`<p>${q}</p><button>נכון</button><button>לא נכון</button><p aria-live="polite"></p>`;
+ d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const ok=(i===0)===a,o=d.lastChild;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));o.className=ok?'good':'bad';o.textContent=(ok?'נכון מאוד. ':'לא מדויק. ')+why});$('quiz').append(d)});
+setMode(0);requestAnimationFrame(t=>{last=t;frame(t)});
+</script>
+</body>
+</html>
