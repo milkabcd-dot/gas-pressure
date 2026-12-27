@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מה לוחץ על הדפנות? לחץ גז ומודל החלקיקים</title>
-<meta name="claude:search" content="פעילות אינטראקטיבית בעברית לכיתה ז׳ על הגורמים המשפיעים על לחץ הגז לפי מודל החלקיקים. כוללת סימולציה של חלקיקים בכלי עם בוכנה, משימות חקר, טבלת מדידות ושאלות לבדיקת הבנה.">
+<title>לחץ הגז – מעבדה וירטואלית</title>
+<meta name="claude:search" content="פעילות אינטראקטיבית בעברית לכיתה ז׳ על הגורמים המשפיעים על לחץ הגז לפי מודל החלקיקים. כוללת סימולציה של חלקיקים בכלי עם בוכנה, משימות חקר ושאלות לבדיקת הבנה.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#142a45;--line:#b9c9db;--acc:#0b63c5;--hot:#e4572e;--ok:#1b7a4b}
@@ -22,21 +22,31 @@ input[type=range]{width:100%;accent-color:var(--acc)}input:disabled{opacity:.35}
 .read{display:flex;gap:12px;flex-wrap:wrap}.read div{flex:1;min-width:150px}.read b{display:block;font-size:1.7rem;color:var(--hot)}
 .wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:5px;text-align:center}
 .good{color:var(--ok);font-weight:500}.bad{color:var(--hot);font-weight:500}
+#modes button:disabled{opacity:.4;cursor:not-allowed}
 footer{text-align:center;padding:18px;font-weight:500}
 </style>
 </head>
 <body>
 <main>
-<h1>מה לוחץ על הדפנות?</h1>
-<p>חוקרים את הגורמים המשפיעים על לחץ הגז בעזרת מודל החלקיקים.</p>
+<h1 style="font-size:clamp(1.9rem,7vw,2.8rem);text-align:center">לחץ הגז – מעבדה וירטואלית</h1>
+<p style="text-align:center">בפעילות זו ננסה לחקור את הגורמים המשפיעים על לחץ הגז בעזרת מודל החלקיקים.</p>
 <section>
 <strong>לפני שמתחילים</strong>
 <p>גז בנוי מחלקיקים זעירים שנמצאים בתנועה מתמדת ואקראית, וביניהם ריק. החלקיקים מתנגשים זה בזה ובדפנות הכלי. <b>לחץ הגז</b> נוצר מההתנגשויות בדפנות: הוא הכוח שהן מפעילות על כל יחידת שטח של הדופן.</p>
 </section>
 
+<section>
+<h2 style="margin-top:0">🤔 רגע חושבים</h2>
+<p><b>אילו גורמים, לדעתכם, יכולים להשפיע על לחץ הגז?</b></p>
+<textarea rows="3" style="width:100%;font:inherit;background:var(--card);color:var(--ink)" aria-label="הרעיונות שלי" placeholder="כתבו כאן את הרעיונות שלכם"></textarea>
+<p>לאחר שחשבתם, אתם מוזמנים להיכנס למעבדת החלקיקים הלימודית.</p>
+<button id="enter">כניסה למעבדה</button>
+</section>
+
+<div id="lab" hidden>
 <h2>מעבדת החלקיקים</h2>
-<p>בחרו נושא. בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
-<p>🏆 המשימה שלכם: לאסוף 3 כוכבים, אחד על כל גורם. רק אז ייפתחו השאלות הכלליות.</p>
+<p>מתחילים בכמות הגז. בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
+<p>🏆 המשימה שלכם: לאסוף 3 כוכבים, אחד על כל גורם. עוברים לגורם אחר רק אחרי שעונים נכון על שתי השאלות: על התוצאה ועל ההסבר. רק אז ייפתחו השאלות הכלליות.</p>
 <div id="modes"></div>
 <p id="prog" aria-live="polite"></p>
 <div class="box" id="task"></div>
@@ -45,12 +55,14 @@ footer{text-align:center;padding:18px;font-weight:500}
 <div class="read">
 <div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b></div>
 </div>
+<p><b>👇 הזיזו את המחוון וצפו כיצד הגורם הנבדק משפיע על הלחץ.</b><br>המחוון הוא הקו הכחול האופקי שלמטה: גררו את העיגול שעליו ימינה או שמאלה.</p>
 <label>מספר החלקיקים: <span id="nv"></span><input id="n" type="range" min="10" max="100" step="5" value="40"></label>
 <label>נפח הכלי: <span id="vv"></span><input id="v" type="range" min="40" max="100" step="5" value="100"></label>
 <label>טמפרטורה: <span id="tv"></span><input id="t" type="range" min="-73" max="327" step="25" value="27"></label>
 <div class="box" id="check" hidden></div>
 <button id="reset">אפסו</button> <button id="back">חזרה לבחירת גורם אחר</button>
 </section>
+</div>
 
 <div id="general" hidden>
 <h2>נכון או לא נכון?</h2>
@@ -120,7 +132,8 @@ const done=new Set(),Q=[
  ['בלון הונח בשמש. למה הלחץ בתוכו עולה?',['החלקיקים מתנפחים ולוחצים על הדפנות','נוספים לבלון חלקיקים חדשים','החלקיקים מהירים יותר, ופוגעים בדפנות חזק ולעיתים קרובות יותר'],2]];
 function progress(){
  $('prog').textContent='הכוכבים שלכם: '+'⭐'.repeat(done.size)+'☆'.repeat(3-done.size)+(done.size===3?' כל הכבוד! השאלות הכלליות נפתחו למטה.':` נשארו עוד ${3-done.size}.`);
- [...$('modes').children].forEach((b,j)=>b.textContent=M[j].name+(done.has(j)?' ⭐':''));
+ [...$('modes').children].forEach((b,j)=>{b.textContent=M[j].name+(done.has(j)?' ⭐':'');b.disabled=!done.has(mode)&&j!==mode});
+ $('back').hidden=!done.has(mode);
  $('general').hidden=done.size<3;
 }
 function nextButton(box){
@@ -130,15 +143,24 @@ function nextButton(box){
  box.append(b);
 }
 function ask(i){
- const [q,opts,a]=Q[i],box=$('check');box.hidden=true;
- box.innerHTML=`<p><b>שאלת הבנה:</b> ${q}</p>`+opts.map(o=>`<button style="display:block;width:100%" aria-pressed="false">${o}</button>`).join('')+'<p aria-live="polite"></p>';
- const out=box.querySelector('p:last-child'),bs=[...box.querySelectorAll('button')];
- bs.forEach((b,j)=>b.onclick=()=>{
-  bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  out.className=j===a?'good':'bad';
-  out.textContent=j===a?'נכון! קיבלתם כוכב ⭐':'עוד לא. חזרו לסימולציה, התבוננו בחלקיקים ונסו שוב.';
-  if(j===a){done.add(i);progress();bs.forEach(x=>x.disabled=true);nextButton(box)}
- });
+ const box=$('check');box.hidden=true;box.innerHTML='';
+ const RQ=[['מה קרה ללחץ כשהגדלנו את מספר החלקיקים?',['ירד','עלה','לא השתנה'],1],
+  ['מה קרה ללחץ כשהקטנו את נפח הכלי?',['עלה','ירד','לא השתנה'],0],
+  ['מה קרה ללחץ כשהעלינו את הטמפרטורה?',['לא השתנה','ירד','עלה'],2]];
+ const show=(title,[q,opts,a],right,onRight)=>{
+  const d=document.createElement('div');
+  d.innerHTML=`<p><b>${title}:</b> ${q}</p>`+opts.map(o=>`<button style="display:block;width:100%" aria-pressed="false">${o}</button>`).join('')+'<p aria-live="polite"></p>';
+  const out=d.lastChild,bs=[...d.querySelectorAll('button')];
+  bs.forEach((b,j)=>b.onclick=()=>{
+   bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+   out.className=j===a?'good':'bad';
+   out.textContent=j===a?right:'עוד לא. חזרו לסימולציה, התבוננו ונסו שוב.';
+   if(j===a){bs.forEach(x=>x.disabled=true);onRight()}
+  });
+  box.append(d);
+ };
+ show('שאלה 1, התוצאה',RQ[i],'נכון! עכשיו הסבירו למה.',()=>
+  show('שאלה 2, ההסבר',Q[i],'נכון! קיבלתם כוכב ⭐',()=>{done.add(i);progress();nextButton(box)}));
 }
 function setMode(i){
  mode=i;guess=null;const m=M[i];
@@ -155,6 +177,7 @@ for(const id of ['n','v','t'])$(id).oninput=()=>{sync();$('check').hidden=false;
  if(guess){const d=+$(m.id).value-start;if(!d)return;const up=m.id==='v'?d<0:d>0;
   if(up)$('fb').innerHTML=`<span class="${guess==='יעלה'?'good':'bad'}">${guess==='יעלה'?'ההשערה אוששה.':'בדקו שוב: הלחץ עלה.'}</span> ${m.ex}`;
   else $('fb').textContent='שימו לב לכיוון השינוי שבשאלה, ונסו להזיז לצד השני.'}};
+$('enter').onclick=()=>{$('lab').hidden=false;$('lab').scrollIntoView({behavior:'smooth'})};
 $('back').onclick=()=>$('modes').scrollIntoView({behavior:'smooth',block:'start'});
 $('reset').onclick=()=>setMode(mode);
 [['כשמחממים גז, החלקיקים שלו גדלים.',false,'גודל החלקיקים לא משתנה. הם נעים מהר יותר.'],
