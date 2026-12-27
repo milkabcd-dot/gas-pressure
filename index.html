@@ -24,12 +24,26 @@ input[type=range]{width:100%;accent-color:var(--acc)}input:disabled{opacity:.35}
 .good{color:var(--ok);font-weight:500}.bad{color:var(--hot);font-weight:500}
 #modes button:disabled{opacity:.4;cursor:not-allowed}
 footer{text-align:center;padding:18px;font-weight:500}
+.hero{background:linear-gradient(135deg,#0b63c5,#6a3fc4);color:#fff;border-radius:18px;padding:20px 14px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff5;top:14px;right:8%;box-shadow:-120px 90px 0 #fff4,-420px 20px 0 #fff3,-540px 100px 0 #fff4}
+.hero::after{top:auto;bottom:12px;right:auto;left:14%;box-shadow:80px -110px 0 #fff3}
+section,.box{box-shadow:0 4px 14px #0002;border-radius:16px}
+button{border-radius:999px;transition:transform .15s}button:not(:disabled):hover{transform:translateY(-2px)}
+#modes button{font-weight:700}#modes button[aria-pressed=true]{background:var(--topic);border-color:var(--topic);color:#fff}
+#lab input[type=range]{accent-color:var(--topic)}
+canvas{background:#0b1626;border-radius:12px}
+#gauge{width:150px;display:block;margin:auto;direction:ltr}#needle{transform-origin:60px 60px;transition:transform .4s}
+.good{animation:pop .4s}@keyframes pop{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.deco{background:linear-gradient(135deg,#0b63c5,#6a3fc4);color:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 14px #0002}
 </style>
 </head>
 <body>
 <main>
+<header class="hero">
 <h1 style="font-size:clamp(1.9rem,7vw,2.8rem);text-align:center">לחץ הגז – מעבדה וירטואלית</h1>
 <p style="text-align:center">בפעילות זו ננסה לחקור את הגורמים המשפיעים על לחץ הגז בעזרת מודל החלקיקים.</p>
+</header>
 <section>
 <strong>לפני שמתחילים</strong>
 <p>גז בנוי מחלקיקים זעירים שנמצאים בתנועה מתמדת ואקראית, וביניהם ריק. החלקיקים מתנגשים זה בזה ובדפנות הכלי. <b>לחץ הגז</b> נוצר מההתנגשויות בדפנות: הוא הכוח שהן מפעילות על כל יחידת שטח של הדופן.</p>
@@ -54,9 +68,9 @@ footer{text-align:center;padding:18px;font-weight:500}
 <section>
 <canvas id="c" width="640" height="300" role="img" aria-label="חלקיקים נעים בכלי עם בוכנה"></canvas>
 <div class="read">
-<div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b></div>
+<div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b><svg id="gauge" viewBox="0 0 120 68" aria-hidden="true"><path d="M10 60A50 50 0 0 1 110 60" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><line id="needle" x1="60" y1="60" x2="60" y2="18" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="var(--ink)"/></svg></div>
 </div>
-<p><b>👇 הזיזו את המחוון וצפו כיצד הגורם הנבדק משפיע על הלחץ.</b><br>המחוון הוא הקו הכחול האופקי שלמטה: גררו את העיגול שעליו ימינה או שמאלה.</p>
+<p><b>👇 הזיזו את המחוון וצפו כיצד הגורם הנבדק משפיע על הלחץ.</b><br>המחוון הוא הקו הצבעוני האופקי שלמטה: גררו את העיגול שעליו ימינה או שמאלה.</p>
 <label>מספר החלקיקים: <span id="nv"></span><input id="n" type="range" min="10" max="100" step="5" value="40"></label>
 <label>נפח הכלי: <span id="vv"></span><input id="v" type="range" min="40" max="100" step="5" value="100"></label>
 <label>טמפרטורה: <span id="tv"></span><input id="t" type="range" min="-73" max="327" step="25" value="27"></label>
@@ -66,17 +80,17 @@ footer{text-align:center;padding:18px;font-weight:500}
 </div>
 
 <div id="general" hidden>
-<h2>שאלות כלליות: נכון או לא נכון?</h2>
+<h2 class="deco">✅❌ שאלות כלליות: נכון או לא נכון?</h2>
 <div id="quiz"></div>
 
-<h2>חשיבה ויישום</h2>
+<h2 class="deco">🤔💡 חשיבה ויישום</h2>
 <section>
 <p>למה לחץ האוויר בצמיגי מכונית עולה בנסיעה ארוכה ביום קיץ חם? כתבו הסבר שכולל את המילים: <b>טמפרטורה, מהירות, התנגשויות, לחץ</b>.</p>
 <textarea rows="3" style="width:100%;font:inherit;background:var(--card);color:var(--ink)" aria-label="ההסבר שלי"></textarea>
 <details><summary>השוו להסבר לדוגמה</summary>החיכוך עם הכביש, כיפוף הצמיג וחום הסביבה מעלים את טמפרטורת האוויר שבצמיג. מהירות החלקיקים עולה, ולכן ההתנגשויות בדפנות תכופות וחזקות יותר, והלחץ עולה. החלקיקים עצמם לא גדלים.</details>
 </section>
 
-<h2>סיכום: התאימו בין השינוי להסבר</h2>
+<h2 class="deco">🧩 סיכום: התאימו בין השינוי להסבר</h2>
 <section>
 <p>לפניכם שלושה הסברים. בכל שורה בטבלה בחרו את האות של ההסבר המתאים. בכל שלושת השינויים הלחץ עולה.</p>
 <p><b>א.</b> החלקיקים נעים מהר יותר, ולכן הם מגיעים לדפנות לעיתים קרובות יותר, וגם כל פגיעה חזקה יותר. יותר פגיעות, וחזקות יותר, יוצרות לחץ גדול יותר. מספר החלקיקים וגודלם לא משתנים.</p><p><b>ב.</b> יש יותר חלקיקים באותו נפח, ולכן יותר חלקיקים פוגעים בדפנות הכלי בכל שנייה. כל פגיעה היא דחיפה קטנה לדופן, ויותר דחיפות יוצרות לחץ גדול יותר.</p><p><b>ג.</b> אותו מספר חלקיקים נמצא במקום קטן יותר והם צפופים יותר. המרחק בין הדפנות קצר יותר, ולכן החלקיקים פוגעים בהן לעיתים קרובות יותר. יותר פגיעות בכל שנייה על כל חלק של הדופן יוצרות לחץ גדול יותר.</p>
@@ -106,6 +120,7 @@ function sync(){
  P.forEach(p=>{p.vx*=k;p.vy*=k;p.x=Math.min(p.x,W()-R)});
  $('nv').textContent=N();$('vv').textContent=V()+'%';$('tv').textContent='\u2066'+(+$('t').value<0?'('+$('t').value+')':$('t').value)+'°C\u2069';
  $('p').textContent=press();
+ $('needle').style.transform=`rotate(${Math.min(press(),300)*.6-90}deg)`;
 }
 function hit(x,y,now){flash.push({x,y,t:now})}
 function frame(now){
@@ -124,16 +139,16 @@ function frame(now){
  }
  const s=getComputedStyle(document.documentElement),c=n=>s.getPropertyValue(n);
  g.clearRect(0,0,640,H);
- g.fillStyle=c('--acc');for(const p of P){g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill()}
- g.strokeStyle=c('--ink');g.lineWidth=4;g.strokeRect(2,2,W()-2,H-4);
- g.fillStyle=c('--line');g.fillRect(W(),0,14,H);g.fillRect(W()+14,H/2-6,640,12);
+ g.fillStyle='#69b1ff';g.shadowColor='#69b1ff';g.shadowBlur=8;for(const p of P){g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill()}
+ g.shadowBlur=0;g.strokeStyle='#e8f0fa';g.lineWidth=4;g.strokeRect(2,2,W()-2,H-4);
+ g.fillStyle='#7f95ad';g.fillRect(W(),0,14,H);g.fillRect(W()+14,H/2-6,640,12);
  flash=flash.filter(f=>now-f.t<150);g.fillStyle=c('--hot');for(const f of flash){g.beginPath();g.arc(f.x,f.y,7,0,7);g.fill()}
  requestAnimationFrame(frame);
 }
 const M=[
- {name:'כמות הגז',id:'n',q:'מוסיפים חלקיקים. מה יקרה ללחץ?',ex:'יותר חלקיקים באותו נפח, ולכן יותר התנגשויות בדפנות בכל שנייה. דוגמה: ניפוח גלגל אופניים.'},
- {name:'נפח הכלי',id:'v',q:'מקטינים את נפח הכלי. מה יקרה ללחץ?',ex:'החלקיקים מגיעים לדפנות לעיתים קרובות יותר. הם עצמם לא מתכווצים, רק הריק שביניהם קטן. דוגמה: לחיצה על בוכנה של מזרק סגור.'},
- {name:'טמפרטורה',id:'t',q:'מחממים את הגז. מה יקרה ללחץ?',ex:'החלקיקים נעים מהר יותר, ולכן מתנגשים בדפנות לעיתים קרובות יותר ובחוזקה רבה יותר. הם לא מתנפחים. דוגמה: בלון בשמש.'}];
+ {name:'🔵 כמות הגז',id:'n',q:'מוסיפים חלקיקים. מה יקרה ללחץ?',ex:'יותר חלקיקים באותו נפח, ולכן יותר התנגשויות בדפנות בכל שנייה. דוגמה: ניפוח גלגל אופניים.'},
+ {name:'📦 נפח הכלי',id:'v',q:'מקטינים את נפח הכלי. מה יקרה ללחץ?',ex:'החלקיקים מגיעים לדפנות לעיתים קרובות יותר. הם עצמם לא מתכווצים, רק הריק שביניהם קטן. דוגמה: לחיצה על בוכנה של מזרק סגור.'},
+ {name:'🌡️ טמפרטורה',id:'t',q:'מחממים את הגז. מה יקרה ללחץ?',ex:'החלקיקים נעים מהר יותר, ולכן מתנגשים בדפנות לעיתים קרובות יותר ובחוזקה רבה יותר. הם לא מתנפחים. דוגמה: בלון בשמש.'}];
 let guess=null,start=0;
 const done=new Set(),Q=[
  ['למה הלחץ עולה כשמוסיפים חלקיקים לכלי?',['כל חלקיק נעשה גדול יותר','יש יותר פגיעות בדפנות בכל שנייה','כל חלקיק מתחיל לנוע מהר יותר'],1],
@@ -172,7 +187,7 @@ function ask(i){
   show('שאלה 2, ההסבר',Q[i],'נכון! קיבלתם כוכב ⭐',()=>{done.add(i);progress();nextButton(box)}));
 }
 function setMode(i){
- mode=i;guess=null;const m=M[i];
+ mode=i;guess=null;document.documentElement.style.setProperty('--topic',['#0b7f86','#7b45c9','#c4521b'][i]);const m=M[i];
  $('n').value=40;$('v').value=100;$('t').value=27;
  for(const id of ['n','v','t'])$(id).parentElement.hidden=id!==m.id;
  [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
