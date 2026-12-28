@@ -32,7 +32,7 @@ button{border-radius:999px;transition:transform .15s}button:not(:disabled):hover
 #modes button{font-weight:700}#modes button[aria-pressed=true]{background:var(--topic);border-color:var(--topic);color:#fff}
 #lab input[type=range]{accent-color:var(--topic)}
 canvas{background:#0b1626;border-radius:12px}
-#gauge{width:150px;display:block;margin:auto;direction:ltr}#needle{transform-origin:60px 60px;transition:transform .4s}
+#gauge{width:200px;display:block;margin:auto;direction:ltr}#needle{transform-origin:60px 60px;transition:transform .4s}
 .good{animation:pop .4s}@keyframes pop{50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .deco{background:linear-gradient(135deg,#0b63c5,#6a3fc4);color:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 14px #0002}
@@ -62,8 +62,8 @@ canvas{background:#0b1626;border-radius:12px}
 </section>
 
 <div id="lab" hidden>
-<h2>מעבדת החלקיקים</h2>
-<p>בכל נושא משנים רק גורם אחד: שערו מה יקרה, ואז הזיזו את המחוון.</p>
+<h2 class="deco" style="font-size:clamp(1.7rem,6vw,2.3rem);text-align:center">🔬 מעבדת החלקיקים</h2>
+<p>בפעילות זו נחקור את ההשפעה של שלושה גורמים על לחץ הגז. בכל בדיקה נבחן את השפעתו של גורם אחד בלבד: נשער מה יקרה ונפעיל את ההדמיה.</p>
 <p>🏆 המשימה שלכם: לאסוף 3 כוכבים, אחד על כל גורם. עוברים לגורם אחר רק אחרי שעונים נכון על שתי השאלות: על התוצאה ועל ההסבר. רק אז ייפתחו השאלות הכלליות.</p>
 <p style="font-size:1.2rem"><b>מתחילים בכמות הגז.</b></p>
 <div id="modes"></div>
@@ -72,9 +72,9 @@ canvas{background:#0b1626;border-radius:12px}
 <section>
 <canvas id="c" width="640" height="300" role="img" aria-label="חלקיקים נעים בכלי עם בוכנה"></canvas>
 <div class="read">
-<div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b><svg id="gauge" viewBox="0 0 120 68" aria-hidden="true"><path d="M10 60A50 50 0 0 1 110 60" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><line id="needle" x1="60" y1="60" x2="60" y2="18" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="var(--ink)"/></svg></div>
+<div>לחץ הגז ביחידות יחסיות (בהתחלה: 100)<b id="p"></b><svg id="gauge" viewBox="-20 -8 160 100" role="img" aria-label="מד לחץ, מ-0 עד 300"><g fill="var(--ink)" font-size="11" text-anchor="middle"><text x="-5" y="64">0</text><text x="27" y="7">100</text><text x="93" y="7">200</text><text x="126" y="64">300</text><text x="60" y="86" font-size="14" font-weight="700">מד לחץ</text></g><path d="M10 60A50 50 0 0 1 110 60" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><line id="needle" x1="60" y1="60" x2="60" y2="18" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="var(--ink)"/></svg></div>
 </div>
-<p><b>👇 הזיזו את המחוון וצפו כיצד הגורם הנבדק משפיע על הלחץ.</b><br>המחוון הוא הקו הצבעוני האופקי שלמטה: גררו את העיגול שעליו ימינה או שמאלה.</p>
+<p><b>👇 גררו את העיגול שעל הפס הצבעוני ימינה או שמאלה, וצפו כיצד הגורם הנבדק משפיע על הלחץ.</b></p>
 <label>מספר החלקיקים: <span id="nv"></span><input id="n" type="range" min="10" max="100" step="5" value="40"></label>
 <label>נפח הכלי: <span id="vv"></span><input id="v" type="range" min="40" max="100" step="5" value="100"></label>
 <label>טמפרטורה: <span id="tv"></span><input id="t" type="range" min="-73" max="327" step="25" value="27"></label>
@@ -91,7 +91,7 @@ canvas{background:#0b1626;border-radius:12px}
 <section>
 <p>למה לחץ האוויר בצמיגי מכונית עולה בנסיעה ארוכה ביום קיץ חם? כתבו הסבר שכולל את המילים: <b>טמפרטורה, מהירות, התנגשויות, לחץ</b>.</p>
 <textarea rows="3" style="width:100%;font:inherit;background:var(--card);color:var(--ink)" aria-label="ההסבר שלי"></textarea>
-<details><summary>השוו להסבר לדוגמה</summary>החיכוך עם הכביש, כיפוף הצמיג וחום הסביבה מעלים את טמפרטורת האוויר שבצמיג. מהירות החלקיקים עולה, ולכן ההתנגשויות בדפנות תכופות וחזקות יותר, והלחץ עולה. החלקיקים עצמם לא גדלים.</details>
+<details><summary>השוו להסבר לדוגמה</summary>החיכוך עם הכביש, כיפוף הצמיג וחום הסביבה מעלים את טמפרטורת האוויר שבצמיג. מהירות החלקיקים עולה, ולכן ההתנגשויות בדפנות תכופות וחזקות יותר, והלחץ עולה. נפח הצמיג כמעט לא משתנה, ולכן עליית הלחץ נובעת בעיקר מהתחממות האוויר. החלקיקים עצמם לא גדלים.</details>
 </section>
 
 <h2 class="deco">🧩 סיכום: התאימו בין השינוי להסבר</h2>
@@ -195,14 +195,11 @@ function setMode(i){
  [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  start=+$(m.id).value;
   $('task').innerHTML=`<p>${m.q}</p>`+['יעלה','יירד','לא ישתנה'].map(x=>`<button aria-pressed="false">${x}</button>`).join('')+'<p id="fb">בחרו השערה. שני הגורמים האחרים נשארים קבועים.</p>';
-  $('task').querySelectorAll('button').forEach(b=>b.onclick=()=>{guess=b.textContent;$('task').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fb').textContent='עכשיו בדקו: הזיזו את המחוון.'});
+  $('task').querySelectorAll('button').forEach(b=>b.onclick=()=>{guess=b.textContent;$('task').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fb').textContent='עכשיו בדקו: גררו את העיגול שעל הפס הצבעוני.'});
  sync();ask(i);progress();
 }
 M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.name;b.onclick=()=>setMode(i);$('modes').append(b)});
-for(const id of ['n','v','t'])$(id).oninput=()=>{sync();$('check').hidden=false;const m=M[mode];
- if(guess){const d=+$(m.id).value-start;if(!d)return;const up=m.id==='v'?d<0:d>0;
-  if(up)$('fb').innerHTML=`<span class="${guess==='יעלה'?'good':'bad'}">${guess==='יעלה'?'ההשערה אוששה.':'בדקו שוב: הלחץ עלה.'}</span> ${m.ex}`;
-  else $('fb').textContent='שימו לב לכיוון השינוי שבשאלה, ונסו להזיז לצד השני.'}};
+for(const id of ['n','v','t'])$(id).oninput=()=>{sync();$('check').hidden=false;};
 $('enter').onclick=()=>{$('lab').hidden=false;$('lab').scrollIntoView({behavior:'smooth'})};
 $('back').onclick=()=>$('modes').scrollIntoView({behavior:'smooth',block:'start'});
 $('reset').onclick=()=>setMode(mode);
